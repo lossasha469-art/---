@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Судебное Заседание — Дело № 404-ГАЗ</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Главное окно игры со скриншота */
+        .game-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            width: 90%;
+            max-width: 650px;
+            padding: 40px;
+            position: relative;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Панель сверху */
+        .top-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 15px;
+        }
+
+        .case-number {
+            font-size: 16px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        /* Счетчик баллов */
+        .score-badge {
+            background-color: #fffbeb;
+            border: 2px solid #fef3c7;
+            border-radius: 20px;
+            padding: 6px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+            color: #d97706;
+        }
+
+        .score-coin {
+            width: 16px;
+            height: 16px;
+            background-color: #fbbf24;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* Заголовок (Шрифт как на скрине) */
+        h1 {
+            font-family: Georgia, 'Times New Roman', serif;
+            color: #b91c1c;
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 25px;
+            font-weight: normal;
+        }
+
+        /* Текст (Наклонный шрифт как на скрине) */
+        .story-text {
+            font-family: Georgia, 'Times New Roman', serif;
+            color: #475569;
+            font-size: 17px;
+            line-height: 1.8;
+            font-style: italic;
+            text-align: justify;
+            margin-bottom: 35px;
+        }
+
+        /* Контейнер кнопок */
+        .choices-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Красные кнопки как на скрине */
+        .choice-btn {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-style: italic;
+            background-color: #dc2626;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 16px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(220, 38, 38, 0.15);
+        }
+
+        .choice-btn:hover {
+            background-color: #b91c1c;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-card">
+        <div class="top-panel">
+            <div class="case-number">Дело № 404-ГАЗ</div>
+            <div class="score-badge">
+                <span class="score-coin"></span>
+                <span id="scoreValue">0</span>
+            </div>
+        </div>
+
+        <h1 id="stageTitle">Судебное заседание</h1>
+
+        <p class="story-text" id="storyText">
+            Ваша бывшая утверждает, что во время ссоры вы залили её лицо газовым баллончиком. Вы отрицаете вину. Выберите стратегию защиты:
+        </p>
+
+        <div class="choices-container" id="choicesBlock">
+            <button class="choice-btn" onclick="makeChoice('alibi')">Железное алиби (Легкий режим)</button>
+            <button class="choice-btn" onclick="makeChoice('counter')">Встречный иск (Сложный режим)</button>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+
+        function makeChoice(step) {
+            // Самый надежный способ поиска элементов на странице
+            const scoreValue = document.getElementById('scoreValue');
+            const stageTitle = document.getElementById('stageTitle');
+            const storyText = document.getElementById('storyText');
+            const choicesBlock = document.getElementById('choicesBlock');
+
+            if (step === 'alibi') {
+                score += 15;
+                scoreValue.innerText = score;
+                stageTitle.innerText = "Алиби предоставлено";
+                storyText.innerText = "Вы показываете записи с камер: в момент ссоры вы были в супермаркете. Бывшая начинает заметно нервничать. Судья требует ваших дальнейших действий:";
+                choicesBlock.innerHTML = `
+                    <button class="choice-btn" onclick="makeChoice('alibi_attack')">Потребовать компенсацию за клевету</button>
+                    <button class="choice-btn" onclick="makeChoice('alibi_peace')">Простить её и закрыть дело миром</button>
+                `;
+            } 
+            else if (step === 'counter') {
+                score += 25;
+                scoreValue.innerText = score;
+                stageTitle.innerText = "Борьба встречных исков";
+                storyText.innerText = "Вы обвиняете её в заведомо ложном доносе. Начинается жесткая юридическая дуэль. Чтобы выиграть процесс, вам срочно необходим сильный адвокат. Кого вы наймете?";
+                choicesBlock.innerHTML = `
+                    <button class="choice-btn" onclick="makeChoice('lawyer_expensive')">Дорогой звездный адвокат</button>
+                    <button class="choice-btn" onclick="makeChoice('lawyer_cheap')">Молодой амбициозный студент</button>
+                `;
+            }
+            else if (step === 'alibi_attack') {
+                score += 30;
+                scoreValue.innerText = score;
+                stageTitle.innerText = "Полная победа!";
+                storyText.innerText = "Суд признал обвинения полностью сфабрикованными. Бывшую обязали выплатить вам крупную сумму за моральный ущерб. Вы триумфатор!";
+                choicesBlock.innerHTML = `<button class="choice-btn" onclick="resetGame()">Играть снова</button>`;
+            }
+            else if (step === 'alibi_peace') {
+                score += 5;
+                scoreValue.innerText = score;
+                stageTitle.innerText = "Мировое соглашение";
+                storyText.innerText = "Вы благородно забираете претензии. Бывшая тихо плачет от стыда и подписывает отказ от обвинений. Вы свободны!";
+                choicesBlock.innerHTML = `<button class="choice-btn" onclick="resetGame()">Играть снова</button>`;
+            }
+            else if (step === 'lawyer_expensive') {
+                score += 50; 
+                scoreValue.innerText = score;
+                stageTitle.innerText = "Звездный защитник";
+                storyText.innerText = "Адвокат за огромные деньги находит скрытую запись с её телефона, где она сама планировала этот оговор. Но ее защита пускает в ход козырь: 'У него дома нашли этот самый баллончик!'. Что ответите?";
+                choicesBlock.innerHTML = `
+                    <button class="choice-btn" onclick="makeChoice('finish_win')">Заявить, что баллончик принадлежит ей</button>
+                    <button class="choice-btn" onclick="makeChoice('finish_fail')">Признать, что баллончик ваш, но для самообороны</button>
+                `;
+            }
+            else if (step === 'lawyer_cheap') {
+                score += 20;
+                scoreValue.innerText = score;
+                stageTitle.innerText = "Студент-юрист";
+                storyText.innerText = "Студент находит ошибку в протоколе полиции: обыск провели без понятых! Прокурор предлагает вам быструю сделку: штраф вместо тюрьмы. Согласны?";
+                choicesBlock.innerHTML = `
+                    <button class="choice-btn" onclick="makeChoice('finish_deal')">Согласиться на сделку (Признать вину частично)</button>
+                    <button class="choice-btn" onclick="makeChoice('finish_risk')">Отклонить сделку и требовать полного оправдания</button>
+                `;
+            }
+            else if (step === 'finish_win') {
+                score += 100;
+                scoreValue.innerText = score;
+                stageTitle.innerText = "Абсолютный разгром!";
+                storyText.innerText = "Экспертиза отпечатков пальцев доказала: баллончик купила и принесла она. Судья оправдывает вас, а против бывшей возбуждают уголовное дело!";
+                choicesBlock.innerHTML = `<button class="choice-btn" onclick="resetGame()">Играть снова</button>`;
+            }
+            else if (step === 'finish_fail') {
+                score = 0;
+                scoreValue.innerText = score;
+                stageTitle.innerText = "Обвинительный приговор";
+                storyText.innerText = "Судья посчитал это признанием вины. Никакой самообороны не доказано. Суд приговаривает вас к 1 году условного срока. Вы проиграли.";
+                choicesBlock.innerHTML = `<button class="choice-btn" onclick="resetGame()">Попробовать снова</button>`;
+            }
+            else if (step === 'finish_deal') {
+                score += 10;
+                scoreValue.innerText = score;
+                stageTitle.innerText = "Компромисс";
+                storyText.innerText = "Вы не сели в тюрьму, но заплатили штраф за хулиганство. Пятно на биографии осталось, зато суд окончен прямо сейчас.";
+                choicesBlock.innerHTML = `<button class="choice-btn" onclick="resetGame()">Играть снова</button>`;
+            }
+            else if (step === 'finish_risk') {
+                // Шанс 50 на 50
+                let win = Math.random() > 0.5;
+                if (win) {
+                    score += 150;
+                    scoreValue.innerText = score;
