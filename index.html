@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Судебное Заседание</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Courier New', Courier, monospace; background-color: #f0f4f8; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 15px; }
+        
+        /* Главное окно игры со скриншота */
+        .game-card { background-color: #ffffff; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); width: 100%; max-width: 650px; padding: 40px; border: 1px solid #e2e8f0; }
+        
+        .top-panel { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 2px solid #e2e8f0; padding-bottom: 15px; }
+        .case-number { font-size: 16px; font-weight: bold; color: #334155; }
+        
+        .score-badge { background-color: #fffbeb; border: 2px solid #fef3c7; border-radius: 20px; padding: 6px 16px; display: flex; align-items: center; gap: 8px; font-weight: bold; color: #d97706; font-size: 16px; }
+        .score-coin { width: 16px; height: 16px; background-color: #fbbf24; border-radius: 50%; display: inline-block; }
+        
+        h1 { font-family: Georgia, 'Times New Roman', serif; color: #b91c1c; text-align: center; font-size: 32px; margin-bottom: 25px; font-weight: normal; }
+        .story-text { font-family: Georgia, 'Times New Roman', serif; color: #475569; font-size: 17px; line-height: 1.7; font-style: italic; text-align: justify; margin-bottom: 30px; }
+        .dialogue-line { margin-bottom: 25px; padding-left: 15px; border-left: 3px solid #cbd5e1; font-family: Georgia, 'Times New Roman', serif; font-size: 16px; color: #1e293b; }
+        .speaker { font-weight: bold; display: block; margin-bottom: 3px; }
+        
+        .choice-btn { display: block; font-family: Georgia, 'Times New Roman', serif; font-style: italic; background-color: #dc2626; color: #ffffff; border: none; border-radius: 6px; padding: 16px 20px; font-size: 16px; cursor: pointer; text-align: center; box-shadow: 0 4px 6px rgba(220, 38, 38, 0.15); margin-bottom: 15px; width: 100%; }
+        .choice-btn:hover { background-color: #b91c1c; }
+    </style>
+</head>
+<body>
+
+    <div class="game-card">
+        <!-- Постоянная шапка -->
+        <div class="top-panel">
+            <div class="case-number">Зал суда №3 • Дело № 404-ГАЗ</div>
+            <div class="score-badge"><span class="score-coin"></span><span id="m">0</span></div>
+        </div>
+
+        <!-- Меняющийся контент игры -->
+        <div id="box">
+            <h1>Судебное заседание</h1>
+            <p class="story-text">Судья стучит молотком. Секретарь зачитывает обвинение: вас обвиняют в умышленном причинении вреда здоровью с применением газового баллончиком. Слово предоставляется вам.</p>
+            <div class="dialogue-line"><span class="speaker">Судья:</span>«Подсудимый, признаете ли вы себя виновным в нападении на гражданку Смирнову?»</div>
+            
+            <button class="choice-btn" onclick="
+                document.getElementById('m').innerText='15';
+                document.getElementById('box').innerHTML='<h1>Предъявление доказательств</h1><p class=\'story-text\'>Вы передаете судье официальную распечатку геолокации от оператора связи и чеки из фитнес-клуба.</p><div class=\'dialogue-line\'><span class=\'speaker\'>Судья:</span>«Суд приобщает документы. Согласно спутникам, ваш телефон находился в тренажерном зале на другом концу города за 10 минут до предполагаемого инцидента. Вы полностью оправданы!»</div><button class=\'choice-btn\' onclick=\'window.location.reload()\'>Начать заново</button>';
+            ">«Ваша честь, я полностью отрицаю вину. У меня есть алиби!» (+15 🪙)</button>
+            
+            <button class="choice-btn" onclick="
+                document.getElementById('m').innerText='10';
+                document.getElementById('box').innerHTML='<h1>Допрос истицы</h1><p class=\'story-text\'>Бывшая выходит к трибуне. Она театрально вздыхает и уверяет присяжных, что вы залили её лицо газом.</p><div class=\'dialogue-line\'><span class=\'speaker\'>Бывшая:</span>«Он достал черный баллончик из куртки и брызнул мне прямо в глаза!»</div><button class=\'choice-btn\' onclick=\'document.getElementById(&quot;m&quot;).innerText=&quot;35&quot;; document.getElementById(&quot;box&quot;).innerHTML=&quot;<h1>Перекрестный допрос</h1><p class=\'style=\\\'story-text\\\'\'>После вашего вопроса про гипс на правой руке бывшая бледнеет и путается в показаниях перед судьёй. Дело сфабриковано!</p><div class=\'style=\\\'dialogue-line\\\'\'><span class=\'style=\\\'speaker\\\'\'>Бывшая:</span>«Я... я не помню! Было темно! Кажется, левой... или вытащил из кармана... я запуталась!»</div><div class=\'style=\\\'dialogue-line\\\'\'><span class=\'style=\\\'speaker\\\'\'>Судья:</span>«Обвинения сняты. Подсудимый полностью оправдан!»</div><button class=\'style=\\\'choice-btn\\\'\' onclick=\'window.location.reload()\'>Начать заново</button>&quot;\'>Задать вопрос: «В какой руке я держал баллончик, если правая в гипсе?» (+25 🪙)</button>';
+            ">«Вину не признаю. Требую перекрестного допроса истицы!» (+10 🪙)</button>
+        </div>
+    </div>
+
+</body>
+</html>
